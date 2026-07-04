@@ -1,0 +1,447 @@
+/* ==========================================================================
+   CLIPA AI - BIBLIOTECA DE COMPONENTES VISUAIS (BOTOES, MODAIS, CARDS)
+   ==========================================================================
+   Contém os estilos dos blocos reutilizáveis da interface:
+   1. Barra lateral (Sidebar) e barra móvel (Mobile Nav).
+   2. Botões com hovers dinâmicos e brilho neon.
+   3. Inputs de formulários e campos de entrada de dados.
+   4. Modais (Login, Depósitos, Saques, TikTok e Google 2FA).
+   5. Barras de progresso das causas humanitárias.
+*/
+
+/* 1. NAVEGAÇÃO LATERAL (DESKTOP) */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-dark-secondary);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Área de Branding / Logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding: 8px;
+}
+
+/* Ícone da logo neon com gradiente */
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--primary-blue) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--bg-dark-primary);
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.logo-text span {
+    color: var(--primary-blue); /* Letra final azul elétrico */
+}
+
+/* Links do menu */
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+/* Item de link individual */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: var(--border-radius-md);
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: var(--transition-normal);
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    transition: var(--transition-normal);
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-dark-tertiary);
+}
+
+/* Destaque ativo do menu lateral em amarelo (padrão) */
+.nav-item.active {
+    color: var(--bg-dark-primary);
+    background: linear-gradient(90deg, var(--primary-yellow) 0%, #FFB300 100%);
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--primary-yellow-glow);
+}
+
+.nav-item.active svg {
+    stroke: var(--bg-dark-primary);
+}
+
+/* Destaque ativo em azul (para seções financeiras / sociais) */
+.nav-item.active-blue {
+    color: var(--bg-dark-primary);
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-hover) 100%);
+    box-shadow: 0 4px 15px var(--primary-blue-glow);
+}
+
+.nav-item.active-blue svg {
+    stroke: var(--bg-dark-primary);
+}
+
+/* Rodapé com ficha do usuário */
+.sidebar-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.user-profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: var(--border-radius-md);
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius-full);
+    border: 2px solid var(--primary-blue);
+    background-color: var(--bg-dark-tertiary);
+    object-fit: cover;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.user-handle {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* 2. BOTÕES PERSONALIZADOS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--border-radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    transition: var(--transition-normal);
+}
+
+/* Botão principal amarelo com sombra de brilho */
+.btn-primary-yellow {
+    background: linear-gradient(135deg, var(--primary-yellow) 0%, #FFB300 100%);
+    color: var(--bg-dark-primary);
+    box-shadow: 0 4px 15px var(--primary-yellow-glow);
+}
+
+.btn-primary-yellow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--primary-yellow-glow);
+}
+
+.btn-primary-yellow:active {
+    transform: translateY(0);
+}
+
+/* Botão principal azul com sombra de brilho */
+.btn-primary-blue {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-hover) 100%);
+    color: var(--bg-dark-primary);
+    box-shadow: 0 4px 15px var(--primary-blue-glow);
+}
+
+.btn-primary-blue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--primary-blue-glow);
+}
+
+.btn-primary-blue:active {
+    transform: translateY(0);
+}
+
+/* Botão secundário translúcido */
+.btn-secondary {
+    background-color: var(--bg-dark-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-secondary);
+}
+
+/* Botão para ícones */
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.btn-icon:hover {
+    background-color: var(--bg-dark-tertiary);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+/* 3. CARDS E PAINÉIS */
+.card {
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-normal);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 4. FORMULÁRIOS E ENTRADA DE DADOS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.input-container {
+    position: relative;
+    width: 100%;
+}
+
+.input-field {
+    width: 100%;
+    background-color: var(--bg-dark-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    padding: 14px 16px;
+    font-size: 15px;
+    transition: var(--transition-normal);
+}
+
+.input-field:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+}
+
+.input-field-yellow:focus {
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+}
+
+.input-icon-right {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* 5. MODAIS INTEGRADOS (GLASSMORPHISM) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(5, 6, 8, 0.85);
+    backdrop-filter: var(--glass-blur);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Conteúdo interno do modal com animação de escala */
+.modal-content {
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid var(--glass-border-blue);
+    border-radius: var(--border-radius-lg);
+    width: 90%;
+    max-width: 500px;
+    padding: 32px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    transform: translateY(20px) scale(0.95);
+    transition: transform var(--transition-normal);
+    position: relative;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+    transform: rotate(90deg);
+}
+
+/* 6. BARRAS DE PROGRESSO (METAS DE CAUSAS) */
+.progress-container {
+    width: 100%;
+    background-color: var(--bg-dark-tertiary);
+    border-radius: var(--border-radius-full);
+    height: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--glass-border);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: var(--border-radius-full);
+    transition: width var(--transition-slow);
+}
+
+.progress-bar-blue {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-hover) 100%);
+    box-shadow: 0 0 10px var(--primary-blue-glow);
+}
+
+.progress-bar-yellow {
+    background: linear-gradient(90deg, var(--primary-yellow) 0%, var(--primary-yellow-hover) 100%);
+    box-shadow: 0 0 10px var(--primary-yellow-glow);
+}
+
+/* 7. NAVEGAÇÃO INFERIOR RESPONSIVA (MOBILE) */
+.mobile-nav {
+    display: none;
+    background-color: var(--bg-dark-secondary);
+    border-top: 1px solid var(--glass-border);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    z-index: 100;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10px;
+}
+
+.mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 11px;
+    gap: 4px;
+    transition: var(--transition-fast);
+    flex: 1;
+}
+
+.mobile-nav-item svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+.mobile-nav-item.active {
+    color: var(--primary-yellow);
+}
+
+.mobile-nav-item.active svg {
+    stroke: var(--primary-yellow);
+}
+
+/* RESPONSIVIDADE GERAL - Esconde barra lateral no mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .mobile-nav {
+        display: flex;
+    }
+    
+    .modal-content {
+        padding: 24px;
+        width: 95%;
+    }
+}

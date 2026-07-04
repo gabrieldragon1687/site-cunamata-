@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título do site rebatizado para Clipa Ai -->
+    <title>Clipa Ai - Monetize Clipes & Apoie Causas Sociais</title>
+    <!-- Metatag de descrição otimizada para SEO -->
+    <meta name="description" content="Assista clipes dos seus streamers favoritos, ajude os criadores a lucrarem e doe para projetos sociais de forma 100% transparente.">
+    
+    <!-- CSS Design System & Layouts - Estilização modular organizada -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+
+    <!-- BARREIRA DE TELA DE LOGIN (Fase 2 & 3) -->
+    <!-- Impede a interação geral do visitante não autenticado para certas abas e ações -->
+    <div class="login-overlay-screen" id="login-screen">
+        <div class="login-card">
+            <!-- Nova logo impactante no login -->
+            <div class="login-logo">⚡</div>
+            <h1 class="login-title">Bem-vindo ao Clipa Ai</h1>
+            <p class="login-subtitle">Apoie streamers favoritos e transforme lives através de clipes de vídeos.</p>
+            
+            <div class="login-btn-group">
+                <button class="btn btn-primary-yellow glow-yellow" onclick="handleLogin('creator')">
+                    Entrar como Criador de Conteúdo
+                </button>
+                <button class="btn btn-primary-blue glow-blue" onclick="handleLogin('supporter')">
+                    Entrar como Apoiador (Fã)
+                </button>
+            </div>
+            
+            <div class="login-divider">Ou acesse rápido</div>
+            
+            <button class="btn btn-secondary" onclick="handleLogin('guest')" style="width: 100%;">
+                Navegar como Visitante
+            </button>
+        </div>
+    </div>
+
+    <div id="app-container">
+        
+        <!-- SIDEBAR NAVIGATION (Desktop) -->
+        <!-- Barra lateral principal para navegação do aplicativo estilo SPA -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <!-- Nova logo com o ícone de raio neon e nome 'Clipa.Ai' -->
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">Clipa<span>.Ai</span></div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-view="feed" id="nav-btn-feed">
+                    <svg viewBox="0 0 24 24"><path d="M2 12h20M2 5h20M2 19h20"/></svg>
+                    Feed
+                </a>
+                <a href="#" class="nav-item" data-view="about" id="nav-btn-about">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/></svg>
+                    Como Funciona
+                </a>
+                <a href="#" class="nav-item" data-view="support" id="nav-btn-support">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9H10.5a2.5 2.5 0 0 0 0 5H13.5a2.5 2.5 0 0 1 0 5H9"/></svg>
+                    Apoiar Streamer
+                </a>
+                <a href="#" class="nav-item" data-view="statements" id="nav-btn-statements">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    Carteira & Extratos
+                </a>
+                <a href="#" class="nav-item" data-view="dashboard" id="nav-btn-dashboard">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="21" x2="9" y2="9"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+                    Painel do Criador
+                </a>
+                <a href="#" class="nav-item" data-view="impact" id="nav-btn-impact">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Impacto Social
+                </a>
+                <a href="#" class="nav-item" data-view="profile" id="nav-btn-profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Configurações
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="wallet-sidebar-card" id="sidebar-wallet-card">
+                    <span class="wallet-sidebar-label">Minha Carteira</span>
+                    <span class="wallet-sidebar-balance" id="sidebar-wallet-balance">R$ 0,00</span>
+                    <button class="btn btn-primary-blue" id="sidebar-deposit-btn" onclick="openDepositModal()" style="font-size: 12px; padding: 6px 12px; margin-top: 4px; width: 100%;">
+                        Depositar Saldo
+                    </button>
+                </div>
+
+                <div class="user-profile-summary">
+                    <!-- Loaded dynamically via js -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN SPA CONTENT VIEWS -->
+        <main style="flex-grow: 1;">
+            
+            <!-- 1. FEED VIEW -->
+            <section id="feed-view" class="view-container">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-yellow">Descobrir Clipes</h1>
+                        <p class="view-subtitle">Os momentos mais épicos da internet. Dê likes para gerar lucros.</p>
+                    </div>
+                </div>
+                
+                <div class="feed-layout">
+                    <div class="clips-container" id="clips-list">
+                        <!-- Loaded dynamically via feed.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STREAMER SUPPORT / DONATIONS VIEW -->
+            <section id="support-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-blue">Apoiar um Streamer</h1>
+                        <p class="view-subtitle">90% vai para o criador, 5% financia o site e 5% apoia causas no Brasil e África.</p>
+                    </div>
+                </div>
+
+                <div class="support-layout">
+                    <!-- Left: Streamer search & selection -->
+                    <div class="streamers-section">
+                        <div class="search-bar-wrapper">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <div class="input-container">
+                                    <input type="text" class="input-field" id="streamer-search" placeholder="Buscar por nome ou handle do streamer...">
+                                    <span class="input-icon-right">🔍</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="streamers-grid" id="streamers-list">
+                            <!-- Loaded dynamically via donation.js -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Calculator card -->
+                    <div class="calculator-section">
+                        <div class="card calculator-card">
+                            <div class="calc-streamer-profile">
+                                <img id="calc-streamer-avatar" class="calc-avatar" src="" alt="Streamer Avatar">
+                                <div class="calc-details">
+                                    <h3 id="calc-streamer-name">Carregando...</h3>
+                                    <p id="calc-streamer-handle">@canal</p>
+                                </div>
+                            </div>
+
+                            <!-- Input Amount -->
+                            <div class="form-group">
+                                <label class="form-label" for="donation-amount">Valor do Apoio (R$)</label>
+                                <div class="input-container">
+                                    <input type="number" class="input-field input-field-yellow" id="donation-amount" value="50.00" step="5" min="1" style="font-weight: 700; font-size: 20px;">
+                                </div>
+                            </div>
+
+                            <!-- Preset buttons -->
+                            <div class="preset-buttons">
+                                <button class="preset-btn" data-amount="10">R$ 10</button>
+                                <button class="preset-btn" data-amount="25">R$ 25</button>
+                                <button class="preset-btn active" data-amount="50">R$ 50</button>
+                                <button class="preset-btn" data-amount="100">R$ 100</button>
+                            </div>
+
+                            <!-- Fundo Social consolidado de 5% recolhido automaticamente para ações sociais da plataforma.
+                                 A seleção regional (Brasil/África) foi removida a pedido do administrador para repasse manual mensal. -->
+                            
+                            <!-- Dynamic Breakdown -->
+                            <div class="calc-breakdown">
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label"><span class="label-dot yellow"></span> Streamer (90%)</span>
+                                    <span class="breakdown-value" id="calc-val-streamer">R$ 45,00</span>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label"><span class="label-dot blue"></span> Receita do Site (5%)</span>
+                                    <span class="breakdown-value" id="calc-val-site">R$ 2,50</span>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label"><span class="label-dot green"></span> Fundo Social Clipa Ai (5%)</span>
+                                    <span class="breakdown-value" id="calc-val-charity">R$ 2,50</span>
+                                </div>
+
+                                <div class="breakdown-row total">
+                                    <span class="breakdown-label" style="font-weight: 700;">Total do Apoio</span>
+                                    <span class="breakdown-value" id="calc-val-total">R$ 50,00</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary-yellow glow-yellow" id="btn-donate-submit" style="width: 100%; font-size: 16px; padding: 14px;">
+                                Enviar Apoio e Fazer o Bem
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CREATOR DASHBOARD VIEW -->
+            <section id="dashboard-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-yellow">Meu Painel de Criador</h1>
+                        <p class="view-subtitle">Acompanhe suas visualizações, saldo e poste novos clipes.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Metric Cards -->
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title" id="wallet-card-title">Meu Saldo Acumulado</span>
+                            <div class="stat-icon yellow">💸</div>
+                        </div>
+                        <span class="stat-value" id="dash-val-balance">R$ 1.240,50</span>
+                        <div style="display: flex; gap: 8px; margin-top: 8px; width: 100%;">
+                            <button class="btn btn-primary-yellow" id="dash-withdraw-btn" onclick="openWithdrawModal()" style="font-size: 12px; padding: 6px 12px; flex: 1;">
+                                Solicitar Saque (Pix)
+                            </button>
+                            <button class="btn btn-primary-blue hidden" id="dash-deposit-btn" onclick="openDepositModal()" style="font-size: 12px; padding: 6px 12px; flex: 1;">
+                                Depositar Pix
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Visualizações Totais</span>
+                            <div class="stat-icon">👁️</div>
+                        </div>
+                        <span class="stat-value" id="dash-val-views">89.400</span>
+                        <span class="stat-trend up">▲ +24% esta semana</span>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Curtidas Recebidas</span>
+                            <div class="stat-icon">❤️</div>
+                        </div>
+                        <span class="stat-value" id="dash-val-likes">12.400</span>
+                        <span class="stat-trend up">▲ +5% esta semana</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-content-split">
+                    <!-- Upload section -->
+                    <div>
+                        <h2 style="font-size: 20px; margin-bottom: 16px;">Postar Novo Clipe</h2>
+                        <div class="card upload-card" id="upload-area">
+                            <div class="upload-icon-wrapper">
+                                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            </div>
+                            <span class="upload-text-main">Selecione ou arraste seu clipe</span>
+                            <span class="upload-text-sub">Formatos suportados: MP4 (Até 50MB, proporção 9:16 recomendada)</span>
+                        </div>
+                    </div>
+
+                    <!-- Manage uploads list -->
+                    <div class="my-clips-section">
+                        <h2 style="font-size: 20px; margin-bottom: 16px;">Meus Clipes Postados</h2>
+                        <div class="my-clips-list" id="my-clips-list">
+                            <!-- Loaded dynamically via dashboard.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SOCIAL IMPACT VIEW -->
+            <section id="impact-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-blue">Impacto Social e Transparência</h1>
+                        <p class="view-subtitle">Cada clipe e doação geram transformação direta no Brasil e na África.</p>
+                    </div>
+                </div>
+
+                <!-- Global numbers -->
+                <div class="impact-hero">
+                    <div class="impact-hero-text">
+                        <h2>Nossa Corrente de Solidariedade</h2>
+                        <p>5% de todas as doações enviadas aos streamers na plataforma são automaticamente destinadas para causas de saneamento, alimentação e educação básica. Acompanhe os números em tempo real.</p>
+                    </div>
+                    <div class="impact-stats-cluster">
+                        <div class="impact-stat-box">
+                            <div class="impact-stat-box-value" id="impact-val-total-raised">R$ 425.900,00</div>
+                            <div class="impact-stat-box-label">Arrecadados no total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Causes Cards Grid -->
+                <div class="causes-grid">
+                    <!-- Cause 1: Africa -->
+                    <div class="card cause-card">
+                        <img class="cause-image" src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80" alt="Poços de água na África">
+                        <span class="cause-badge africa">África</span>
+                        <h3 class="cause-title">Água Limpa para Comunidades Rurais</h3>
+                        <p class="cause-description">Financiamento direto de poços artesianos movidos a energia solar em aldeias de Moçambique e Angola. Cada poço provê água potável vital para mais de 1.200 pessoas.</p>
+                        
+                        <div class="cause-progress-section">
+                            <div class="cause-progress-info">
+                                <span class="cause-progress-current" id="impact-africa-current">R$ 212.950,00</span>
+                                <span class="cause-progress-target" id="impact-africa-target">de R$ 300.000</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar-fill progress-bar-blue" id="impact-africa-bar" style="width: 71%;"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 12px; font-weight: 700; color: var(--primary-blue);" id="impact-africa-percent">71.0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Cause 2: Brazil -->
+                    <div class="card cause-card">
+                        <img class="cause-image" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80" alt="Combate à fome no Brasil">
+                        <span class="cause-badge brazil">Brasil</span>
+                        <h3 class="cause-title">Combate à Fome nas Favelas</h3>
+                        <p class="cause-description">Distribuição de cestas básicas digitais e financiamento de cozinhas comunitárias que preparam e servem refeições diárias gratuitas para famílias em situação de vulnerabilidade extrema em São Paulo e Rio de Janeiro.</p>
+                        
+                        <div class="cause-progress-section">
+                            <div class="cause-progress-info">
+                                <span class="cause-progress-current" id="impact-brazil-current">R$ 212.950,00</span>
+                                <span class="cause-progress-target" id="impact-brazil-target">de R$ 250.000</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar-fill progress-bar-yellow" id="impact-brazil-bar" style="width: 85%;"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 12px; font-weight: 700; color: var(--primary-yellow);" id="impact-brazil-percent">85.0%</div>
+                        </div>
+                </div>
+            </section>
+
+            <!-- 5. ABOUT VIEW (Como Funciona) -->
+            <section id="about-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-yellow">Como Funciona o ClipStars</h1>
+                        <p class="view-subtitle">Conectando criadores, fãs e causas humanitárias com transparência absoluta.</p>
+                    </div>
+                </div>
+
+                <div class="about-hero-grid">
+                    <div>
+                        <h2 style="font-size: 24px; margin-bottom: 16px; color: var(--primary-blue);">Unindo Entretenimento e Impacto Social</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6;">
+                            O ClipStars foi fundado com a missão de transformar o tempo gasto assistindo a gameplays e clipes em uma rede global de solidariedade. Nós criamos um ecossistema sustentável onde criadores são valorizados e comunidades carentes são beneficiadas diretamente.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            Quando você apoia seu streamer favorito aqui, você está ativando um fluxo automatizado que alimenta servidores, recompensa o talento do criador e provê água limpa e comida no Brasil e na África.
+                        </p>
+                    </div>
+                    <img class="cause-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Gamers colaborando">
+                </div>
+
+                <h2 style="font-size: 22px; text-align: center; margin-bottom: 8px;">A Fórmula da Nossa Divisão</h2>
+                <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 32px auto; font-size: 14px;">
+                    Cada transação ou doação realizada para um streamer é dividida de maneira automatizada e auditável em três partes:
+                </p>
+
+                <div class="formula-container">
+                    <div class="formula-card streamer">
+                        <div class="formula-percent">90%</div>
+                        <h3 class="formula-title">Para o Streamer</h3>
+                        <p class="formula-desc">A maior parte do seu apoio vai direto para o criador, incentivando o desenvolvimento do canal e a produção de conteúdo.</p>
+                    </div>
+                    <div class="formula-card site">
+                        <div class="formula-percent">5%</div>
+                        <h3 class="formula-title">Taxa Operacional</h3>
+                        <p class="formula-desc">Mantém nossa infraestrutura, custos com servidores, processamento de pagamentos e segurança da plataforma.</p>
+                    </div>
+                    <div class="formula-card social">
+                        <div class="formula-percent">5%</div>
+                        <h3 class="formula-title">Causa Humanitária</h3>
+                        <p class="formula-desc">Destinado aos fundos de doações humanitárias (Brasil e África) para levar água, comida e educação básica a quem precisa.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. STATEMENTS VIEW (Carteira & Extratos) -->
+            <section id="statements-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-blue">Minha Carteira & Extratos</h1>
+                        <p class="view-subtitle">Gerencie seu saldo, solicite saques e audite todas as suas doações.</p>
+                    </div>
+                </div>
+
+                <!-- Demo Mode Strip Banner -->
+                <div class="demo-mode-banner" id="demo-banner-strip" style="display: none;">
+                    <span>⚠️</span>
+                    <div>
+                        <strong>Modo de Demonstração:</strong> Você está acessando como Visitante. Os dados abaixo são ilustrativos e ações financeiras reais estão desativadas.
+                    </div>
+                </div>
+
+                <!-- Wallet Dashboard Widget (Combines balance, Deposit, Withdraw) -->
+                <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 24px; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <span style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Saldo Disponível</span>
+                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-yellow); margin-top: 4px;" id="wallet-hub-balance">R$ 0,00</div>
+                    </div>
+                    <div style="display: flex; gap: 12px;" id="wallet-hub-actions">
+                        <button class="btn btn-primary-blue glow-blue" onclick="openDepositModal()" id="wallet-hub-deposit-btn">
+                            💳 Depositar Pix
+                        </button>
+                        <button class="btn btn-primary-yellow glow-yellow" onclick="openWithdrawModal()" id="wallet-hub-withdraw-btn">
+                            💸 Solicitar Saque
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Extrato sub-navigation tabs -->
+                <div class="tabs-nav">
+                    <button class="tab-btn active" id="btn-extrato-geral" onclick="switchExtratoTab(event, 'geral')">Extrato Geral</button>
+                    <button class="tab-btn" id="btn-extrato-streamers" onclick="switchExtratoTab(event, 'streamers')">Apoios a Streamers</button>
+                    <button class="tab-btn" id="btn-extrato-charities" onclick="switchExtratoTab(event, 'charities')">Histórico de Doações Sociais</button>
+                </div>
+
+                <!-- Tab 1: Geral Table -->
+                <div id="extrato-tab-geral" class="extrato-table-container">
+                    <table class="extrato-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Transação</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body-geral">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tab 2: Streamers Table -->
+                <div id="extrato-tab-streamers" class="extrato-table-container hidden">
+                    <table class="extrato-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Streamer</th>
+                                <th>Valor Bruto</th>
+                                <th>Recebido pelo Streamer (90%)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body-streamers">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tab 3: Charities Table -->
+                <div id="extrato-tab-charities" class="extrato-table-container hidden">
+                    <table class="extrato-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Região</th>
+                                <th>Fundo Destinatário</th>
+                                <th>Valor Repassado (5%)</th>
+                                <th>Comprovante Blockchain (Auditoria)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body-charities">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 7. PROFILE SETTINGS VIEW -->
+            <section id="profile-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-yellow">Configurações de Perfil</h1>
+                        <p class="view-subtitle">Gerencie suas informações de conta e autenticação Google 2FA.</p>
+                    </div>
+                </div>
+
+                <div class="profile-settings-layout">
+                    <!-- Left: Profile Info -->
+                    <div class="profile-settings-nav">
+                        <div class="profile-avatar-large-container">
+                            <img class="profile-avatar-large" id="profile-settings-avatar" src="" alt="Avatar">
+                            <div>
+                                <h3 id="profile-settings-name" style="font-size: 18px; font-weight: 700; color: #FFF;">Carregando...</h3>
+                                <span id="profile-settings-handle" style="font-size: 13px; color: var(--text-secondary);">@conta</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Settings Form -->
+                    <div class="card">
+                        <h2 style="font-size: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">Editar Dados da Conta</h2>
+                        
+                        <form id="profile-update-form" onsubmit="handleProfileUpdate(event)">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="settings-nick">Nome de Usuário (Nick)</label>
+                                    <input type="text" class="input-field" id="settings-nick" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="settings-email">E-mail</label>
+                                    <input type="email" class="input-field" id="settings-email" required>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="settings-password">Nova Senha (Mín. 6 caracteres)</label>
+                                    <input type="password" class="input-field" id="settings-password" placeholder="Digite para alterar senha...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="settings-confirm-password">Confirmar Nova Senha</label>
+                                    <input type="password" class="input-field" id="settings-confirm-password" placeholder="Confirme a nova senha...">
+                                </div>
+                            </div>
+
+                            <div class="switch-container">
+                                <div class="switch-label-group">
+                                    <span class="switch-title">Autenticação de Dois Fatores (2FA)</span>
+                                    <span class="switch-desc">Proteja sua conta vinculando seu celular com Google Authenticator.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="settings-2fa-toggle" onchange="handle2FAToggle(event)">
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-yellow glow-yellow" style="margin-top: 24px; padding: 12px 24px;">
+                                Salvar Alterações
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR (Mobile only) -->
+        <nav class="mobile-nav">
+            <a href="#" class="mobile-nav-item active" data-view="feed" id="mob-btn-feed">
+                <svg viewBox="0 0 24 24"><path d="M2 12h20M2 5h20M2 19h20"/></svg>
+                Feed
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="about" id="mob-btn-about">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/></svg>
+                Sobre
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="support" id="mob-btn-support">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9H10.5a2.5 2.5 0 0 0 0 5H13.5a2.5 2.5 0 0 1 0 5H9"/></svg>
+                Apoiar
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="statements" id="mob-btn-statements">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Extratos
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="dashboard" id="mob-btn-dashboard">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="21" x2="9" y2="9"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+                Painel
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="profile" id="mob-btn-profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Perfil
+            </a>
+        </nav>
+    </div>
+
+    <!-- MODAL 1: SUCCESSFUL DONATION -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeSuccessModal()">✕</span>
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="font-size: 50px;">🎉</span>
+                <h2 style="font-size: 24px; color: var(--primary-yellow); margin-top: 12px;">Apoio Concluído!</h2>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">Você apoiou <strong id="modal-streamer-name">Gaules</strong> com sucesso.</p>
+            </div>
+
+            <!-- Detailed breakdown -->
+            <div class="calc-breakdown" style="margin: 0 0 24px 0; border-color: var(--glass-border-blue);">
+                <div class="breakdown-row">
+                    <span class="breakdown-label">Destinado ao Streamer (90%)</span>
+                    <span class="breakdown-value" id="modal-val-streamer" style="color: #FFF;">R$ 0,00</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="breakdown-label">Taxa Administrativa (5%)</span>
+                    <span class="breakdown-value" id="modal-val-site" style="color: #FFF;">R$ 0,00</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="breakdown-label">Fundo Social (<span id="modal-charity-destiny">África</span>) (5%)</span>
+                    <span class="breakdown-value" id="modal-val-charity" style="color: var(--primary-blue);">R$ 0,00</span>
+                </div>
+                <div class="breakdown-row total" style="border-color: rgba(255, 255, 255, 0.1);">
+                    <span class="breakdown-label" style="font-weight: 700;">Total Pago</span>
+                    <span class="breakdown-value" id="modal-val-total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary-blue glow-blue" onclick="closeSuccessModal()" style="width: 100%;">
+                Excelente! Voltar
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: UPLOAD CLIP FORM -->
+    <div class="modal-overlay" id="upload-modal">
+        <div class="modal-content" style="border-color: var(--glass-border-yellow);">
+            <span class="modal-close" onclick="closeUploadModal()">✕</span>
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="font-size: 40px;">🎬</span>
+                <h2 style="font-size: 22px; color: var(--primary-yellow); margin-top: 8px;">Upload de Clipe</h2>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">Poste seu clipe e comece a lucrar com visualizações e mimos.</p>
+            </div>
+
+            <form id="upload-form">
+                <div class="form-group">
+                    <label class="form-label" for="new-clip-title">Título / Descrição do Clipe</label>
+                    <div class="input-container">
+                        <textarea class="input-field" id="new-clip-title" rows="2" placeholder="O que acontece nesse clipe épico?" required style="resize: none;"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="new-clip-tags">Tags (Separadas por espaço)</label>
+                    <div class="input-container">
+                        <input type="text" class="input-field" id="new-clip-tags" placeholder="Ex: #CS2 #Outplay">
+                    </div>
+                </div>
+
+                <!-- TikTok integration fields (Fase 2) -->
+                <div style="padding: 16px; background-color: rgba(0, 229, 255, 0.05); border: 1px solid var(--glass-border-blue); border-radius: var(--border-radius-md); margin-bottom: 20px; text-align: left;">
+                    <label class="form-label" style="color: var(--primary-blue); font-weight: 700; display: block; margin-bottom: 8px;">🔗 Vincular Postagem do TikTok (Opcional p/ Monetizar)</label>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <input type="url" class="input-field" id="tiktok-video-url" placeholder="Cole o link do TikTok (Ex: https://www.tiktok.com/...)" style="background-color: var(--bg-dark-primary); border-color: rgba(0,229,255,0.2);">
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-secondary); display: block; line-height: 1.3;">
+                        💡 Dica: Insira a hashtag <strong>#clipstars</strong> na legenda do seu post no TikTok para verificação rápida.
+                    </span>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeUploadModal()" style="flex: 1;">Cancelar</button>
+                    <button type="submit" class="btn btn-primary-yellow glow-yellow" style="flex: 1;">Validar & Postar</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    </div>
+
+    <!-- MODAL 3: DEPOSIT (PIX) -->
+    <div class="modal-overlay" id="deposit-modal">
+        <div class="modal-content" style="border-color: var(--glass-border-blue);">
+            <span class="modal-close" onclick="closeDepositModal()">✕</span>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span style="font-size: 40px;">💳</span>
+                <h2 style="font-size: 22px; color: var(--primary-blue); margin-top: 8px;">Adicionar Saldo via Pix</h2>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">Deposite saldo na sua carteira para apoiar seus streamers favoritos.</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="deposit-amount">Valor a Depositar (R$)</label>
+                <input type="number" class="input-field" id="deposit-amount" value="50.00" min="5" step="5" style="font-size: 18px; font-weight: 700; text-align: center;">
+            </div>
+
+            <!-- Pix Generation Simulation -->
+            <div id="pix-payment-details">
+                <div class="qr-code-placeholder">
+                    <!-- High quality mock QR code for display -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=00020101021226820014br.gov.bcb.pix2560pix.clipstars.com.br/doacoes5204000053039865802BR5915ClipStarsLtda6009SaoPaulo62070503***63041A2D" alt="Pix QR Code">
+                </div>
+                <div class="pix-key-box">
+                    <span class="pix-key-text" id="pix-copy-key">00020101021226820014br.gov.bcb.pix2560pix.clipstars.com.br/doacoes52...</span>
+                    <button class="btn btn-secondary" onclick="copyPixKey()" style="font-size: 11px; padding: 6px 10px; white-space: nowrap;">Copiar Chave</button>
+                </div>
+            </div>
+
+            <button class="btn btn-primary-blue glow-blue" onclick="simulateDepositSuccess()" style="width: 100%; font-size: 15px; padding: 12px;">
+                Simular Confirmação de Pagamento
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: WITHDRAW (PIX) -->
+    <div class="modal-overlay" id="withdraw-modal">
+        <div class="modal-content" style="border-color: var(--glass-border-yellow);">
+            <span class="modal-close" onclick="closeWithdrawModal()">✕</span>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span style="font-size: 40px;">💸</span>
+                <h2 style="font-size: 22px; color: var(--primary-yellow); margin-top: 8px;">Solicitar Saque via Pix</h2>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">Transfira seus ganhos acumulados direto para sua conta bancária.</p>
+            </div>
+
+            <form id="withdraw-form" onsubmit="handleWithdrawSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="withdraw-key-type">Tipo de Chave Pix</label>
+                    <select class="input-field" id="withdraw-key-type" style="background-color: var(--bg-dark-tertiary);">
+                        <option value="cpf">CPF</option>
+                        <option value="email">E-mail</option>
+                        <option value="phone">Celular</option>
+                        <option value="random">Chave Aleatória</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="withdraw-pix-key">Chave Pix</label>
+                    <input type="text" class="input-field" id="withdraw-pix-key" placeholder="Digite sua chave Pix..." required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="withdraw-amount">Valor do Saque (R$)</label>
+                    <input type="number" class="input-field" id="withdraw-amount" placeholder="Valor do saque..." min="10" step="1" required style="font-weight: 700;">
+                </div>
+
+                <button type="submit" class="btn btn-primary-yellow glow-yellow" style="width: 100%; font-size: 15px; padding: 12px; margin-top: 12px;">
+                    Confirmar Saque
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: TIKTOK CHECKING LOADER -->
+    <div class="modal-overlay" id="tiktok-checking-modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="tiktok-checking-loader">
+                <div class="tiktok-spinner"></div>
+                <h3 style="font-size: 18px; font-weight: 700; color: var(--primary-blue);">Verificando Postagem no TikTok</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.4;">
+                    Estamos sincronizando seu clipe com a API do TikTok e verificando a presença da tag obrigatória e a legitimidade do vídeo...
+                </p>
+                <div style="width: 100%; margin-top: 12px; display: flex; gap: 8px;">
+                    <button class="btn btn-secondary" onclick="forceTiktokValidation(false)" style="font-size: 12px; flex: 1; padding: 8px;">Forçar Falha</button>
+                    <button class="btn btn-primary-blue" onclick="forceTiktokValidation(true)" style="font-size: 12px; flex: 1; padding: 8px;">Forçar Sucesso</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: GOOGLE AUTHENTICATOR (2FA) SETUP -->
+    <!-- Modal interativo para ativação de autenticação de dois fatores por QR Code -->
+    <div class="modal-overlay" id="otp-modal">
+        <div class="modal-content" style="max-width: 440px; text-align: center; border-color: var(--glass-border-blue);">
+            <span class="modal-close" onclick="closeOTPModal()">✕</span>
+            <div style="margin-bottom: 20px;">
+                <span style="font-size: 40px;">🔒</span>
+                <h2 style="font-size: 22px; color: var(--primary-blue); margin-top: 8px;">Configurar Google 2FA</h2>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">Escaneie com o app Google Authenticator no seu celular para sincronizar.</p>
+            </div>
+
+            <!-- QR Code fictício simulando vinculação de conta totp -->
+            <div class="qr-code-placeholder" style="border: 2px solid var(--primary-blue); margin: 15px auto;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=otpauth://totp/ClipaAi:seu_email?secret=CLIPA_AI_SECRET_2FA_KEY_2026&issuer=ClipaAi" alt="Google Authenticator QR Code" id="otp-qrcode-img">
+            </div>
+
+            <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 20px;">
+                Chave secreta: <code style="color: var(--primary-blue); font-weight: bold; background-color: var(--bg-dark-tertiary); padding: 4px 8px; border-radius: 4px; font-family: monospace;" id="otp-secret-text">CLIPA_AI_SECRET_2FA_KEY_2026</code>
+            </div>
+
+            <form id="otp-verify-form" onsubmit="handleOTPVerify(event)">
+                <label class="form-label" style="display: block; margin-bottom: 12px; font-size: 13px;">Digite o código de 6 dígitos gerado no app:</label>
+                <div class="otp-inputs-wrapper">
+                    <input type="text" class="otp-field" maxlength="1" oninput="moveToNextOTPField(this, 1)" onkeydown="handleOTPBackspace(event, 1)" required id="otp-digit-1">
+                    <input type="text" class="otp-field" maxlength="1" oninput="moveToNextOTPField(this, 2)" onkeydown="handleOTPBackspace(event, 2)" required id="otp-digit-2">
+                    <input type="text" class="otp-field" maxlength="1" oninput="moveToNextOTPField(this, 3)" onkeydown="handleOTPBackspace(event, 3)" required id="otp-digit-3">
+                    <input type="text" class="otp-field" maxlength="1" oninput="moveToNextOTPField(this, 4)" onkeydown="handleOTPBackspace(event, 4)" required id="otp-digit-4">
+                    <input type="text" class="otp-field" maxlength="1" oninput="moveToNextOTPField(this, 5)" onkeydown="handleOTPBackspace(event, 5)" required id="otp-digit-5">
+                    <input type="text" class="otp-field" maxlength="1" oninput="moveToNextOTPField(this, 6)" onkeydown="handleOTPBackspace(event, 6)" required id="otp-digit-6">
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeOTPModal()" style="flex: 1;">Cancelar</button>
+                    <button type="submit" class="btn btn-primary-blue glow-blue" style="flex: 1;">Verificar & Ativar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS Scripts (Modular Structure) -->
+    <script src="js/app.js"></script>
+    <script src="js/feed.js"></script>
+    <script src="js/donation.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/impact.js"></script>
+</body>
+</html>
+
