@@ -16,10 +16,11 @@
 </head>
 <body>
 
-    <!-- BARREIRA DE TELA DE LOGIN (Fase 2 & 3) -->
+    <!-- BARREIRA DE TELA DE LOGIN (Fase 2, 3 & 4) -->
     <!-- Impede a interação geral do visitante não autenticado para certas abas e ações -->
     <div class="login-overlay-screen" id="login-screen">
-        <div class="login-card">
+        <!-- Card 1: Login rápido / Seleção de Tipo -->
+        <div class="login-card" id="login-card-main">
             <!-- Nova logo impactante no login -->
             <div class="login-logo">⚡</div>
             <h1 class="login-title">Bem-vindo ao Clipa Ai</h1>
@@ -34,10 +35,98 @@
                 </button>
             </div>
             
-            <div class="login-divider">Ou acesse rápido</div>
+            <div class="login-divider">Ou crie uma conta regulamentada</div>
+            
+            <button class="btn btn-primary-blue" onclick="showSignupForm()" style="width: 100%; margin-bottom: 12px; background: transparent; border: 1px solid var(--primary-blue); color: var(--primary-blue);">
+                Cadastrar Nova Conta (Requisito KYC)
+            </button>
             
             <button class="btn btn-secondary" onclick="handleLogin('guest')" style="width: 100%;">
                 Navegar como Visitante
+            </button>
+        </div>
+
+        <!-- Card 2: Cadastro Rigoroso de Conta com Endereço e CPF -->
+        <div class="login-card hidden" id="login-card-signup" style="max-width: 550px; max-height: 90vh; overflow-y: auto;">
+            <div class="login-logo">⚡</div>
+            <h1 class="login-title" style="font-size: 22px;">Cadastro Financeiro Clipa Ai</h1>
+            <p class="login-subtitle" style="font-size: 12px; margin-bottom: 20px;">Por regulação do Banco Central (KYC), insira seus dados reais para ativar sua carteira digital.</p>
+            
+            <form id="signup-rigorous-form" onsubmit="handleSignupSubmit(event)">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label class="form-label">Nome Completo</label>
+                        <input type="text" class="input-field" id="signup-name" required placeholder="Seu nome...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="input-field" id="signup-email" required placeholder="Seu e-mail...">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="input-field" id="signup-password" required placeholder="Crie uma senha...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">CPF / CNPJ</label>
+                        <input type="text" class="input-field" id="signup-cpf" required placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px;">
+                    <div class="form-group">
+                        <label class="form-label">CEP</label>
+                        <input type="text" class="input-field" id="signup-cep" required placeholder="00000-000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Rua / Logradouro</label>
+                        <input type="text" class="input-field" id="signup-address" required placeholder="Av., Rua, Travessa...">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label class="form-label">Número</label>
+                        <input type="text" class="input-field" id="signup-number" required placeholder="Nº">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Complemento</label>
+                        <input type="text" class="input-field" id="signup-complement" placeholder="Apto, Bloco...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bairro</label>
+                        <input type="text" class="input-field" id="signup-neighborhood" required placeholder="Bairro">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label class="form-label">Cidade</label>
+                        <input type="text" class="input-field" id="signup-city" required placeholder="Cidade">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado (UF)</label>
+                        <input type="text" class="input-field" id="signup-uf" required placeholder="UF" maxlength="2" style="text-transform: uppercase;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                    <label class="form-label">Tipo de Perfil</label>
+                    <select class="input-field" id="signup-role" style="background-color: var(--bg-dark-tertiary);">
+                        <option value="supporter">Apoiador (Fã)</option>
+                        <option value="creator">Criador de Conteúdo (Streamer)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary-yellow glow-yellow" style="width: 100%; margin-top: 12px;">
+                    Finalizar Cadastro & Ativar Carteira
+                </button>
+            </form>
+
+            <button class="btn btn-secondary" onclick="hideSignupForm()" style="width: 100%; margin-top: 10px;">
+                Voltar ao Login Rápido
             </button>
         </div>
     </div>
@@ -69,6 +158,14 @@
                 <a href="#" class="nav-item" data-view="statements" id="nav-btn-statements">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                     Carteira & Extratos
+                </a>
+                <a href="#" class="nav-item" data-view="rewards" id="nav-btn-rewards">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12M22 7H2v5h20V7zM12 22V7M12 7a3.5 3.5 0 1 0-3.5-3.5M12 7a3.5 3.5 0 1 1 3.5-3.5"/></svg>
+                    Clube de Recompensas
+                </a>
+                <a href="#" class="nav-item" data-view="livepix-alerts" id="nav-btn-livepix-alerts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    Alertas LivePix
                 </a>
                 <a href="#" class="nav-item" data-view="dashboard" id="nav-btn-dashboard">
                     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="21" x2="9" y2="9"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
@@ -171,6 +268,22 @@
                                 <button class="preset-btn" data-amount="100">R$ 100</button>
                             </div>
 
+                            <!-- Status do LivePix Link -->
+                            <div style="margin: 12px 0; padding: 10px 12px; background-color: var(--bg-dark-tertiary); border: 1px solid var(--glass-border); border-radius: var(--border-radius-sm); text-align: left; font-size: 12px;" id="calc-livepix-status">
+                                ⚡ LivePix ativo: livepix.gg/gaules
+                            </div>
+
+                            <!-- Campos do LivePix Checkout (Mensagem e Nome Personalizados) -->
+                            <div class="form-group">
+                                <label class="form-label" for="donation-nickname">Nome no Alerta</label>
+                                <input type="text" class="input-field" id="donation-nickname" placeholder="Seu nome ou apelido...">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="donation-message">Mensagem da Live</label>
+                                <input type="text" class="input-field" id="donation-message" placeholder="Escreva uma mensagem para aparecer na live...">
+                            </div>
+
                             <!-- Fundo Social consolidado de 5% recolhido automaticamente para ações sociais da plataforma.
                                  A seleção regional (Brasil/África) foi removida a pedido do administrador para repasse manual mensal. -->
                             
@@ -208,7 +321,7 @@
                 <div class="view-header">
                     <div>
                         <h1 class="view-title text-gradient-yellow">Meu Painel de Criador</h1>
-                        <p class="view-subtitle">Acompanhe suas visualizações, saldo e poste novos clipes.</p>
+                        <p class="view-subtitle">Acompanhe suas visualizações, pontos e poste novos clipes.</p>
                     </div>
                 </div>
 
@@ -216,13 +329,13 @@
                     <!-- Metric Cards -->
                     <div class="card stat-card">
                         <div class="stat-header">
-                            <span class="stat-title" id="wallet-card-title">Meu Saldo Acumulado</span>
-                            <div class="stat-icon yellow">💸</div>
+                            <span class="stat-title" id="wallet-card-title">Pontos de Criador Acumulados</span>
+                            <div class="stat-icon yellow">⭐</div>
                         </div>
-                        <span class="stat-value" id="dash-val-balance">R$ 1.240,50</span>
+                        <span class="stat-value" id="dash-val-balance">1.500 pts</span>
                         <div style="display: flex; gap: 8px; margin-top: 8px; width: 100%;">
-                            <button class="btn btn-primary-yellow" id="dash-withdraw-btn" onclick="openWithdrawModal()" style="font-size: 12px; padding: 6px 12px; flex: 1;">
-                                Solicitar Saque (Pix)
+                            <button class="btn btn-primary-yellow" id="dash-withdraw-btn" onclick="navigateToView('rewards')" style="font-size: 12px; padding: 6px 12px; flex: 1;">
+                                Resgatar Prêmios (Clube)
                             </button>
                             <button class="btn btn-primary-blue hidden" id="dash-deposit-btn" onclick="openDepositModal()" style="font-size: 12px; padding: 6px 12px; flex: 1;">
                                 Depositar Pix
@@ -333,6 +446,19 @@
                             </div>
                             <div style="text-align: right; font-size: 12px; font-weight: 700; color: var(--primary-yellow);" id="impact-brazil-percent">85.0%</div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- LINHA DO TEMPO E DETALHAMENTO DO IMPACTO SOCIAL (Fase 4) -->
+                <div style="margin-top: 50px; grid-column: 1 / -1;">
+                    <h2 class="view-title text-gradient-blue" style="font-size: 24px; text-align: left; margin-bottom: 8px;">Transparência & Destinação dos Fundos</h2>
+                    <p style="text-align: left; color: var(--text-secondary); max-width: 800px; margin-bottom: 32px; font-size: 14px;">
+                        O Clipa Ai recolhe 5% de cada transação de apoio e mimos e armazena em um Fundo Social unificado. Todo final de mês, o saldo é sacado e repassado para ONGs parceiras que operam diretamente no Brasil e na África. Abaixo está o detalhamento dos repasses corporativos efetuados.
+                    </p>
+
+                    <div class="impact-timeline" id="impact-timeline-list">
+                        <!-- Carregado dinamicamente via app.js / impact.js -->
+                    </div>
                 </div>
             </section>
 
@@ -340,7 +466,7 @@
             <section id="about-view" class="view-container hidden">
                 <div class="view-header">
                     <div>
-                        <h1 class="view-title text-gradient-yellow">Como Funciona o ClipStars</h1>
+                        <h1 class="view-title text-gradient-yellow">Como Funciona o Clipa Ai</h1>
                         <p class="view-subtitle">Conectando criadores, fãs e causas humanitárias com transparência absoluta.</p>
                     </div>
                 </div>
@@ -349,7 +475,7 @@
                     <div>
                         <h2 style="font-size: 24px; margin-bottom: 16px; color: var(--primary-blue);">Unindo Entretenimento e Impacto Social</h2>
                         <p style="color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6;">
-                            O ClipStars foi fundado com a missão de transformar o tempo gasto assistindo a gameplays e clipes em uma rede global de solidariedade. Nós criamos um ecossistema sustentável onde criadores são valorizados e comunidades carentes são beneficiadas diretamente.
+                            O Clipa Ai foi fundado com a missão de transformar o tempo gasto assistindo a gameplays e clipes em uma rede global de solidariedade. Nós criamos um ecossistema sustentável onde criadores são valorizados e comunidades carentes são beneficiadas diretamente.
                         </p>
                         <p style="color: var(--text-secondary); line-height: 1.6;">
                             Quando você apoia seu streamer favorito aqui, você está ativando um fluxo automatizado que alimenta servidores, recompensa o talento do criador e provê água limpa e comida no Brasil e na África.
@@ -540,6 +666,157 @@
                                 Salvar Alterações
                             </button>
                         </form>
+                        </form>
+
+                        <!-- Dados Financeiros KYC e Endereço -->
+                        <h2 style="font-size: 20px; margin-top: 40px; margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; text-align: left;">Endereço de Faturamento & Regulação (KYC)</h2>
+                        <div style="background-color: var(--bg-dark-tertiary); padding: 20px; border-radius: var(--border-radius-md); border: 1px solid var(--glass-border); font-size: 14px; text-align: left; line-height: 1.6;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                                <div><strong>CPF / CNPJ Cadastrado:</strong> <span id="kyc-display-cpf">000.000.000-00</span></div>
+                                <div><strong>CEP:</strong> <span id="kyc-display-cep">00000-000</span></div>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <strong>Logradouro:</strong> <span id="kyc-display-address">Rua de Exemplo, Nº 123</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                                <div><strong>Bairro:</strong> <span id="kyc-display-neighborhood">Bairro Central</span></div>
+                                <div><strong>Cidade:</strong> <span id="kyc-display-city">São Paulo</span></div>
+                                <div><strong>Estado:</strong> <span id="kyc-display-uf">SP</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. CLUBE DE RECOMPENSAS VIEW -->
+            <section id="rewards-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-yellow">Clube de Recompensas Clipa Ai</h1>
+                        <p class="view-subtitle">Troque seus pontos de fidelidade por camisas personalizadas, jogos na Steam ou vales-presentes.</p>
+                    </div>
+                </div>
+
+                <!-- Painel de Pontos -->
+                <div class="rewards-header-card">
+                    <div>
+                        <span style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Seu Saldo de Fidelidade</span>
+                        <div style="font-size: 36px; font-weight: 800; color: var(--primary-yellow); margin-top: 4px;" id="rewards-user-points">0 pts</div>
+                        <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 4px;">Você ganha pontos depositando saldo, apoiando streamers ou dando mimos!</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; display: block;">Nível da Conta</span>
+                        <div style="font-size: 20px; font-weight: 800; color: var(--primary-blue); margin-top: 4px;" id="rewards-user-level">Bronze</div>
+                    </div>
+                </div>
+
+                <!-- Grade de Itens do Catálogo -->
+                <div class="rewards-grid">
+                    <!-- Item 1: Camisa Física -->
+                    <div class="reward-card">
+                        <div class="reward-img-wrapper">
+                            <span class="reward-badge">Físico</span>
+                            <img class="reward-img" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80" alt="Camisa Personalizada Clipa Ai">
+                        </div>
+                        <div class="reward-details">
+                            <h3 class="reward-title">Camisa Oficial Clipa Ai</h3>
+                            <p class="reward-desc">Camiseta premium 100% algodão personalizada com a logo bordada da plataforma. Entregue no endereço cadastrado da sua conta.</p>
+                            <div class="reward-footer">
+                                <span class="reward-price">3.000 pts</span>
+                                <button class="btn btn-primary-yellow" onclick="redeemReward('shirt', 3000)" style="padding: 8px 16px; font-size: 13px;">Resgatar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Steam Game -->
+                    <div class="reward-card">
+                        <div class="reward-img-wrapper">
+                            <span class="reward-badge" style="background-color: var(--primary-blue); color: #000;">Steam</span>
+                            <img class="reward-img" src="https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?auto=format&fit=crop&w=400&q=80" alt="Item ou Jogo na Steam">
+                        </div>
+                        <div class="reward-details">
+                            <h3 class="reward-title">Jogo ou Item na Steam</h3>
+                            <p class="reward-desc">Resgate chaves de ativação de jogos clássicos ou vales-carteira Steam para skins de Counter-Strike 2 e itens do Dota 2.</p>
+                            <div class="reward-footer">
+                                <span class="reward-price">2.000 pts</span>
+                                <button class="btn btn-primary-blue" onclick="redeemReward('steam', 2000)" style="padding: 8px 16px; font-size: 13px;">Resgatar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Vale-Presente -->
+                    <div class="reward-card">
+                        <div class="reward-img-wrapper">
+                            <span class="reward-badge" style="background-color: #E50914; color: #FFF;">Gift Card</span>
+                            <img class="reward-img" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=400&q=80" alt="Vale Presente Netflix">
+                        </div>
+                        <div class="reward-details">
+                            <h3 class="reward-title">Vale-Presente R$ 50</h3>
+                            <p class="reward-desc">Código digital instantâneo para recarga de serviços parceiros como Netflix, Spotify Premium, Google Play ou iFood.</p>
+                            <div class="reward-footer">
+                                <span class="reward-price">1.500 pts</span>
+                                <button class="btn btn-primary-yellow" onclick="redeemReward('giftcard', 1500)" style="padding: 8px 16px; font-size: 13px;">Resgatar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Digital Neon Frame -->
+                    <div class="reward-card">
+                        <div class="reward-img-wrapper">
+                            <span class="reward-badge" style="background-color: var(--success); color: #000;">Efeito SPA</span>
+                            <img class="reward-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Moldura Neon de Perfil">
+                        </div>
+                        <div class="reward-details">
+                            <h3 class="reward-title">Moldura Neon de Perfil</h3>
+                            <p class="reward-desc">Cosmético digital exclusivo! Aplica instantaneamente uma borda dourada iluminada e pulsante ao redor do seu avatar no site.</p>
+                            <div class="reward-footer">
+                                <span class="reward-price">500 pts</span>
+                                <button class="btn btn-primary-blue" onclick="redeemReward('neon_frame', 500)" style="padding: 8px 16px; font-size: 13px;">Resgatar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. ALERTAS LIVEPIX VIEW -->
+            <section id="livepix-alerts-view" class="view-container hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title text-gradient-blue">Mensagens LivePix & Alertas</h1>
+                        <p class="view-subtitle">Visualização de mensagens e doações recebidas pelos streamers em tempo real na transmissão.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 24px; text-align: left;">
+                    <h3 style="font-size: 18px; color: var(--primary-yellow); margin-bottom: 8px;">⚙️ Configuração LivePix do Criador</h3>
+                    <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 16px;">Vincule sua conta oficial LivePix para que seus fãs possam apoiar diretamente sua carteira pessoal externa.</p>
+                    
+                    <div style="display: flex; gap: 12px; max-width: 500px; flex-wrap: wrap;">
+                        <input type="text" class="input-field" id="creator-livepix-key" placeholder="Ex: livepix.gg/gaules" style="flex: 2; min-width: 200px;">
+                        <button class="btn btn-primary-yellow" onclick="saveLivePixKey()" style="flex: 1; padding: 10px 16px; font-size: 13px;">Vincular Chave</button>
+                    </div>
+                </div>
+
+                <!-- Transmissão Mock de Alertas em Tempo Real (Estilo OBS Streamer Widget) -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 32px; text-align: left;">
+                    <div>
+                        <h2 style="font-size: 20px; margin-bottom: 12px;">Histórico Recente de Alertas (LivePix)</h2>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Estes alertas aparecem em tempo real na tela do streamer quando conectados por nossa API.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 14px;" id="livepix-alerts-feed">
+                            <!-- Populated dynamically via dashboard.js / donation.js -->
+                        </div>
+                    </div>
+
+                    <div class="card" style="align-self: start; border-color: var(--glass-border-blue);">
+                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--primary-blue);">Como Integrar no OBS</h3>
+                        <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+                            Insira este link como uma "Fonte de Navegador" (Browser Source) no OBS Studio para que os alertas e sons apareçam na sua live:
+                        </p>
+                        <code style="display: block; background-color: var(--bg-dark-tertiary); padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 11px; color: var(--primary-blue); word-break: break-all; margin-bottom: 12px;">
+                            https://api.clipa.ai/widget/livepix/alerts?key=clipa_livepix_auth_token
+                        </code>
+                        <button class="btn btn-secondary" onclick="alert('Link copiado!')" style="width: 100%; padding: 8px; font-size: 12px;">Copiar URL do Widget</button>
                     </div>
                 </div>
             </section>
@@ -635,14 +912,28 @@
                     </div>
                 </div>
 
-                <!-- TikTok integration fields (Fase 2) -->
+                <!-- Redes sociais multiplataforma (TikTok, Instagram, Facebook) - Mínimo 1 link obrigatório -->
                 <div style="padding: 16px; background-color: rgba(0, 229, 255, 0.05); border: 1px solid var(--glass-border-blue); border-radius: var(--border-radius-md); margin-bottom: 20px; text-align: left;">
-                    <label class="form-label" style="color: var(--primary-blue); font-weight: 700; display: block; margin-bottom: 8px;">🔗 Vincular Postagem do TikTok (Opcional p/ Monetizar)</label>
+                    <label class="form-label" style="color: var(--primary-blue); font-weight: 700; display: block; margin-bottom: 4px;">🔗 Vínculo de Rede Social (Mínimo 1 link obrigatório)</label>
+                    <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.3;">Cole o link de pelo menos uma de suas postagens para ativar a monetização automática.</p>
+                    
                     <div class="form-group" style="margin-bottom: 10px;">
-                        <input type="url" class="input-field" id="tiktok-video-url" placeholder="Cole o link do TikTok (Ex: https://www.tiktok.com/...)" style="background-color: var(--bg-dark-primary); border-color: rgba(0,229,255,0.2);">
+                        <label class="form-label" style="font-size: 11px;">Link do TikTok</label>
+                        <input type="url" class="input-field" id="tiktok-video-url" placeholder="Ex: https://www.tiktok.com/@user/video/..." style="background-color: var(--bg-dark-primary); border-color: rgba(0,229,255,0.2); font-size: 13px; padding: 10px 12px;">
                     </div>
-                    <span style="font-size: 11px; color: var(--text-secondary); display: block; line-height: 1.3;">
-                        💡 Dica: Insira a hashtag <strong>#clipstars</strong> na legenda do seu post no TikTok para verificação rápida.
+
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label class="form-label" style="font-size: 11px;">Link do Instagram Reels</label>
+                        <input type="url" class="input-field" id="instagram-video-url" placeholder="Ex: https://www.instagram.com/reels/..." style="background-color: var(--bg-dark-primary); border-color: rgba(0,229,255,0.2); font-size: 13px; padding: 10px 12px;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label class="form-label" style="font-size: 11px;">Link do Facebook Watch</label>
+                        <input type="url" class="input-field" id="facebook-video-url" placeholder="Ex: https://www.facebook.com/watch/..." style="background-color: var(--bg-dark-primary); border-color: rgba(0,229,255,0.2); font-size: 13px; padding: 10px 12px;">
+                    </div>
+
+                    <span style="font-size: 11px; color: var(--text-secondary); display: block; line-height: 1.3; margin-top: 10px;">
+                        💡 Requisito: Insira a hashtag <strong>#clipa_ai</strong> na legenda da postagem para a verificação automatizada.
                     </span>
                 </div>
 
@@ -782,6 +1073,21 @@
                 </div>
             </form>
         </div>
+    </div>
+
+    <!-- SEÇÃO DE COMENTÁRIOS SLIDE-IN (Fase 4) -->
+    <div class="comments-drawer" id="comments-drawer">
+        <div class="comments-header">
+            <h3 style="font-size: 18px; font-weight: 700; color: var(--primary-blue);">Comentários</h3>
+            <span style="font-size: 24px; cursor: pointer;" onclick="closeCommentsDrawer()">✕</span>
+        </div>
+        <div class="comments-list-container" id="comments-list">
+            <!-- Comentários carregados dinamicamente via feed.js / app.js -->
+        </div>
+        <form class="comment-form" onsubmit="handleCommentSubmit(event)">
+            <input type="text" class="input-field" id="new-comment-text" placeholder="Escreva um comentário..." required style="padding: 10px 12px; font-size: 13px;">
+            <button type="submit" class="btn btn-primary-blue" style="padding: 10px 16px; font-size: 13px;">Enviar</button>
+        </form>
     </div>
 
     <!-- JS Scripts (Modular Structure) -->
